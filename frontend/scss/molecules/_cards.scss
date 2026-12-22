@@ -418,21 +418,28 @@
   }
 }
 
+// Small screens stack the text above the photo.
+// The text box grows for long text, and the carousel stretches every card to the tallest one.
+// Cards with short text keep the 500px height: 300px of text and 200px of photo.
 .card-explainer {
   @include card-tight;
-  height: 500px;
+  display: flex;
+  flex-direction: column;
+  height: auto;
   overflow: hidden;
   background: white;
   color: $color-blue;
 
   @include greaterThan('sm') {
+    display: block;
     height: 440px;
   }
 
   .description {
     box-sizing: border-box;
     padding: 20px;
-    height: 60%;
+    flex: 1 0 auto;
+    min-height: 300px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -475,7 +482,7 @@
   }
 
   .thumbnail {
-    height: 40%;
+    height: 200px;
     padding-top: 0;
     border-radius: 0;
     box-shadow: none;
