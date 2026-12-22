@@ -30,6 +30,16 @@
 
   }
 
+  // Puts the title and the questions in one centred column on desktop.
+  // The block's "Centered column" layout adds this class. Text keeps its own alignment.
+  &.layout-centered-column .ct-container {
+    @include greaterThan('sm') {
+      max-width: 620px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
   &.text-align-right {
     .togglee.accordion > * {
       margin-right: 0;

@@ -1,6 +1,13 @@
 :root {
   --font-family-secondary: inherit;
   --font-family-primary: inherit;
+
+  // Gives the parent theme's link rules a colour to use.
+  // Its theme.json reads these names, but this theme does not load the file defining them.
+  // Without them, a visited or hovered link takes the colour of the text around it.
+  --link--color: #{$color-green};
+  --link--visited--color: #{$color-green};
+  --link--hover--color: #{$color-green};
 }
 
 html {
@@ -127,6 +134,9 @@ h4 {
     justify-content: space-between;
     align-items: center;
     color: inherit;
+    // Keeps the heading's colour on visited and hovered links too.
+    --link--visited--color: currentColor;
+    --link--hover--color: currentColor;
     border-bottom: none !important;
     transition: opacity 140ms linear;
 
